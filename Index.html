@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BabyURLs — Tiny Links, Big Reach</title>
+<meta name="google-adsense-account" content="ca-pub-5209288998000531">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5209288998000531"
+     crossorigin="anonymous"></script>
+<style>
+  :root {
+    --gold: #d4af37;
+    --gold-light: #f4e5b2;
+    --black: #0a0a0a;
+    --black-soft: #141414;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at top, #1a1a1a 0%, var(--black) 70%);
+    color: var(--gold-light);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  header {
+    width: 100%;
+    text-align: center;
+    padding: 40px 20px 10px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  }
+  .logo {
+    font-size: 2.8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+  }
+  .logo span { color: var(--gold-light); font-weight: normal; }
+  .tagline {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    color: rgba(244, 229, 178, 0.7);
+    letter-spacing: 1px;
+    font-style: italic;
+  }
+  main {
+    width: 100%;
+    max-width: 900px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .ad-slot {
+    width: 100%;
+    max-width: 728px;
+    min-height: 90px;
+    border: 1px dashed rgba(212, 175, 55, 0.4);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(212, 175, 55, 0.5);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: rgba(212, 175, 55, 0.03);
+  }
+  .shortener-card {
+    width: 100%;
+    max-width: 600px;
+    background: linear-gradient(145deg, var(--black-soft), #1c1c1c);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.08), inset 0 0 20px rgba(0,0,0,0.4);
+  }
+  .shortener-card h2 {
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+  .shortener-card .sub {
+    text-align: center;
+    font-size: 0.75rem;
+    color: rgba(244, 229, 178, 0.45);
+    margin-bottom: 18px;
+  }
+  .input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  input[type="text"] {
+    flex: 1;
+    min-width: 200px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    background: #0d0d0d;
+    color: var(--gold-light);
+    font-size: 1rem;
+    outline: none;
+    font-family: inherit;
+  }
+  input[type="text"]:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+  }
+  button {
+    padding: 14px 26px;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(145deg, var(--gold), #b8912c);
+    color: var(--black);
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  button:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(212, 175, 55, 0.4); }
+  button:active { transform: translateY(0); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .result {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 8px;
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .result.show { display: flex; }
+  .result a { color: var(--gold); font-weight: bold; text-decoration: none; word-break: break-all; }
+  .result a:hover { text-decoration: underline; }
+  .copy-btn { padding: 8px 16px; font-size: 0.85rem; }
+  .error-msg {
+    margin-top: 14px;
+    color: #e08a8a;
+    font-size: 0.85rem;
+    text-align: center;
+    display: none;
+  }
+  .error-msg.show { display: block; }
+  .history { width: 100%; max-width: 600px; }
+  .history h3 {
+    color: rgba(244, 229, 178, 0.6);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .history-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .history-item .orig {
+    color: rgba(244, 229, 178, 0.6);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 55%;
+  }
+  .history-item .short { color: var(--gold); font-weight: bold; text-decoration: none; }
+  footer {
+    width: 100%;
+    text-align: center;
+    padding: 30px 20px;
+    color: rgba(244, 229, 178, 0.4);
+    font-size: 0.75rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">baby<span>URLs</span></div>
+  <div class="tagline">Tiny Links, Big Reach</div>
+</header>
+
+<main>
+  <div class="ad-slot">Ad Space — 728×90</div>
+
+  <div class="shortener-card">
+    <h2>Shrink a URL</h2>
+    <div class="sub">Real links, live for anyone, anywhere</div>
+    <div class="input-row">
+      <input type="text" id="urlInput" placeholder="Paste your long URL here..." />
+      <button id="shortenBtn">Shorten</button>
+    </div>
+    <div class="error-msg" id="errorMsg"></div>
+    <div class="result" id="result">
+      <a id="shortLink" href="#" target="_blank" rel="noopener"></a>
+      <button class="copy-btn" id="copyBtn">Copy</button>
+    </div>
+  </div>
+
+  <div class="ad-slot">Ad Space — 300×250</div>
+
+  <div class="history" id="historyWrap" style="display:none;">
+    <h3>Your Recent Links</h3>
+    <div id="historyList"></div>
+  </div>
+</main>
+
+<footer>&copy; 2026 babyURLs. All rights reserved.</footer>
+
+<script>
+  function isValidUrl(str) {
+    try {
+      const u = new URL(str);
+      return u.protocol === 'http:' || u.protocol === 'https:';
+    } catch { return false; }
+  }
+
+  function loadHistory() {
+    try {
+      return JSON.parse(localStorage.getItem('babyurls_history') || '[]');
+    } catch { return []; }
+  }
+
+  function saveHistory(history) {
+    localStorage.setItem('babyurls_history', JSON.stringify(history));
+  }
+
+  function renderHistory(history) {
+    const wrap = document.getElementById('historyWrap');
+    const list = document.getElementById('historyList');
+    if (!history.length) { wrap.style.display = 'none'; return; }
+    wrap.style.display = 'block';
+    list.innerHTML = '';
+    history.slice().reverse().forEach(item => {
+      const shortUrl = window.location.origin + '/s/' + item.code;
+      const row = document.createElement('div');
+      row.className = 'history-item';
+      row.innerHTML = `
+        <span class="orig">${item.original}</span>
+        <a class="short" href="${shortUrl}" target="_blank" rel="noopener">${shortUrl.replace(window.location.origin, '')}</a>
+      `;
+      list.appendChild(row);
+    });
+  }
+
+  let history = loadHistory();
+  renderHistory(history);
+
+  document.getElementById('shortenBtn').addEventListener('click', async () => {
+    const input = document.getElementById('urlInput');
+    const errorMsg = document.getElementById('errorMsg');
+    const result = document.getElementById('result');
+    const btn = document.getElementById('shortenBtn');
+    let val = input.value.trim();
+
+    if (val && !/^https?:\/\//i.test(val)) val = 'https://' + val;
+
+    if (!isValidUrl(val)) {
+      errorMsg.textContent = 'Please enter a valid URL (starting with http:// or https://)';
+      errorMsg.classList.add('show');
+      result.classList.remove('show');
+      return;
+    }
+
+    errorMsg.classList.remove('show');
+    btn.disabled = true;
+    btn.textContent = 'Shrinking...';
+
+    try {
+      const res = await fetch('/api/shorten', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: val })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        errorMsg.textContent = data.error || 'Something went wrong. Please try again.';
+        errorMsg.classList.add('show');
+        return;
+      }
+
+      const shortUrl = window.location.origin + '/s/' + data.code;
+      history.push({ original: val, code: data.code });
+      saveHistory(history);
+      renderHistory(history);
+
+      const shortLinkEl = document.getElementById('shortLink');
+      shortLinkEl.textContent = shortUrl;
+      shortLinkEl.href = shortUrl;
+      result.classList.add('show');
+      input.value = '';
+    } catch (err) {
+      errorMsg.textContent = 'Network error — please try again.';
+      errorMsg.classList.add('show');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Shorten';
+    }
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    const text = document.getElementById('shortLink').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyBtn');
+      const original = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = original, 1500);
+    });
+  });
+
+  document.getElementById('urlInput').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') document.getElementById('shortenBtn').click();
+  });
+</script>
+
+</body>
+</html>
